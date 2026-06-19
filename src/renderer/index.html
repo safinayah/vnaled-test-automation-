@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vineland Clinical Suite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ LOGIN / SETUP ============ -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">🧠</div>
+      <h1 class="auth-title">نظام فينلاند المتكامل</h1>
+      <p class="auth-sub">منصة الأخصائي النفسي لتقييم السلوك التكيفي</p>
+
+      <div id="auth-setup" class="hidden">
+        <p class="auth-hint">مرحباً بك 👋 لم يتم إعداد حساب بعد. أنشئ حساب الأخصائي. كلمة المرور هي مفتاح تشفير قاعدة البيانات — احفظها جيداً، لا يمكن استرجاعها.</p>
+        <label class="field"><span>اسم الأخصائي</span><input id="setup-user" type="text" placeholder="د. ..." /></label>
+        <label class="field"><span>كلمة المرور</span><input id="setup-pass" type="password" placeholder="٨ أحرف على الأقل" /></label>
+        <label class="field"><span>تأكيد كلمة المرور</span><input id="setup-pass2" type="password" /></label>
+        <button id="setup-btn" class="btn-primary full">إنشاء الحساب وبدء الاستخدام</button>
+      </div>
+
+      <div id="auth-login" class="hidden">
+        <label class="field"><span>كلمة المرور</span><input id="login-pass" type="password" placeholder="••••••••" autofocus /></label>
+        <button id="login-btn" class="btn-primary full">دخول</button>
+      </div>
+
+      <p id="auth-error" class="auth-error"></p>
+    </div>
+    <div class="auth-foot">🔒 جميع البيانات مشفّرة ومخزّنة محلياً على هذا الجهاز فقط</div>
+  </div>
+
+  <!-- ============ MAIN APP ============ -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">🧠</span><div><div class="brand-name">فينلاند</div><div class="brand-sub">Clinical Suite</div></div></div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard"><span>📊</span> لوحة المعلومات</button>
+        <button class="nav-item" data-view="patients"><span>👤</span> المراجعون</button>
+        <button class="nav-item" data-view="assess"><span>📝</span> تقييم جديد</button>
+        <button class="nav-item" data-view="analytics"><span>📈</span> التحليلات والرؤى</button>
+      </nav>
+      <div class="sidebar-foot">
+        <button id="backup-btn" class="nav-item ghost"><span>💾</span> نسخة احتياطية</button>
+        <button id="lock-btn" class="nav-item ghost"><span>🔒</span> قفل وخروج</button>
+        <div class="user-badge">👋 <span id="who"></span></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div id="view-dashboard" class="view"></div>
+      <div id="view-patients" class="view hidden"></div>
+      <div id="view-assess" class="view hidden"></div>
+      <div id="view-analytics" class="view hidden"></div>
+    </main>
+  </div>
+
+  <!-- modal host -->
+  <div id="modal-root"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="lib/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

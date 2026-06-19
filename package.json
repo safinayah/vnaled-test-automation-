@@ -1,0 +1,52 @@
+{
+  "name": "vineland-suite",
+  "productName": "Vineland Clinical Suite",
+  "version": "1.0.0",
+  "description": "نظام فينلاند المتكامل لتقييم السلوك التكيفي - تطبيق سطح مكتب للأخصائيين النفسيين",
+  "author": "Vineland Clinical Suite",
+  "main": "src/main.js",
+  "scripts": {
+    "postinstall": "node scripts/copy-vendor.js",
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "pack": "electron-builder --dir"
+  },
+  "dependencies": {
+    "chart.js": "4.4.1",
+    "sql.js": "1.10.3"
+  },
+  "devDependencies": {
+    "electron": "30.0.9",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.clinic.vinelandsuite",
+    "productName": "Vineland Clinical Suite",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "scripts/**/*",
+      "node_modules/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/sql.js/dist/sql-wasm.wasm"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vineland Clinical Suite"
+    }
+  }
+}
